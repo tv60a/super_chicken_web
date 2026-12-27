@@ -52,16 +52,40 @@ dialog::backdrop{background:#000a}
 #welcome button{background:var(--bg);padding:14px 48px;animation-delay:.4s}
 #welcome.out{clip-path:circle(0);pointer-events:none}
 @keyframes pop{from{opacity:0;transform:translateY(40px) scale(.85)}}
+body{max-width:1240px;padding-bottom:180px}
+#grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+article{display:flex;flex-direction:column}
+article p{flex:1}
+.buy{margin:0 10px 12px;display:flex;justify-content:center;align-items:center;gap:8px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#q{width:100%;margin-top:16px}
+footer{background:none;border:0;padding:0 10px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+footer>*{pointer-events:auto}
+footer nav{max-width:520px;background:#1c1d22f2;border:1px solid var(--line);border-radius:28px;padding:6px;box-shadow:0 8px 30px #000a}
+footer nav button{display:grid;justify-items:center;gap:2px;font-size:.72rem;border-radius:22px;padding:8px 2px;color:var(--muted);position:relative}
+footer nav button:hover,footer nav button:focus-visible{background:#d32f3233;color:#fff}
+#count{position:absolute;top:2px;inset-inline-start:58%;background:var(--red);color:#fff;border-radius:12px;padding:0 6px;font-size:.7rem}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.cats button{padding:6px;font-size:.8rem}
+.cats img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+@media(min-width:800px){
+body{padding-inline:32px}
+.hero{padding:40px 60px}
+.hero div{font-size:2.6rem}
+.hero img{width:280px}
+#tabs{flex-wrap:wrap;justify-content:center}
+#grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+}
 </style>
 </head>
 <body>
 <section id="welcome"><img src="images/logo_t.png" alt="شعار سوبر جكن"><h1>أهلاً بك في سوبر جكن</h1><button id="start">ابدأ الآن</button></section>
 <header><img src="images/logo_t.png" alt=""><div><small>مرحباً بك في</small><b>سوبر جكن</b><small>طعم لا يقاوم... لذيذ ومزاج!</small></div></header>
 <section class="hero"><div>سوبر جكن<br>خبراء الطعم<button id="browse">تصفح القائمة ←</button></div><img src="images/logo_t.png" alt=""></section>
-<section class="info"><p>🏪 فرعنا الأقرب<small>سوبر جكن البنوك</small></p><p>🛵 توصيل سريع<small>إلى باب منزلك</small></p></section>
+<input id="q" type="search" placeholder="ابحث عن وجبة أو مشروب" aria-label="بحث">
 <h2 id="menuTitle">تصفح الأقسام</h2><div id="tabs"></div>
 <h2 id="title">القائمة</h2><div id="grid"></div>
-<footer><button id="cartBar" class="red" hidden></button><nav><button id="homeBtn">🏠 الرئيسية</button><button id="cartBtn">🛍️ السلة</button><button id="ownerBtn">👤 صاحب المطعم</button></nav></footer>
+<footer><button id="cartBar" class="red" hidden></button><nav><button id="homeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>الرئيسية</button><button id="menuBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>المنيو</button><button id="cartBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6M9 20h.01M17 20h.01"/></svg>السلة<span id="count" hidden></span></button><button id="ownerBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8M4 21c1-5 15-5 16 0"/></svg>صاحب المطعم</button></nav></footer>
 <dialog id="box"></dialog>
 <script>
 // بصمة رمز المالك (SHA-256)
@@ -81,18 +105,25 @@ function render(){
   const tabs = [["all","الكل","images/logo_t.png"], ...Object.entries(menu.categories).map(([id,name]) => [id,name,menu.dishes.find(d=>d.cat===id)?.img])].filter(t=>t[2]);
   $("tabs").replaceChildren(...tabs.map(([id,name,img]) => el("button",{className:id===cat?"on":"",onclick:()=>{cat=id;render();}}, el("img",{src:img,alt:""}), name)));
   $("title").textContent = tabs.find(t=>t[0]===cat)?.[1] === "الكل" ? "القائمة" : menu.categories[cat];
-  const list = menu.dishes.filter(d => cat==="all" || d.cat===cat).sort((a,b)=>(b.price>0)-(a.price>0));
+  const q = $("q").value.trim();
+  const list = menu.dishes.filter(d => (q ? d.name.includes(q) : cat==="all" || d.cat===cat));
   $("grid").replaceChildren(...list.map(d => {
-    const pic = el("figure",{}, el("img",{src:d.img,alt:d.name,loading:"lazy"}));
-    if (d.price>0) pic.append(el("button",{className:"red",textContent:"+",ariaLabel:"أضف "+d.name,onclick:()=>add(d)}));
-    return el("article",{}, pic, el("p",{}, el("b",{textContent:d.name}), el("small",{textContent:d.price>0?money(d.price):"السعر قريباً"})));
+    const buy = el("button",{className:"red buy",ariaLabel:"أضف "+d.name+" إلى السلة",onclick:()=>add(d)});
+    buy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6M9 20h.01M17 20h.01"/></svg>أضف للسلة';
+    return el("article",{}, el("figure",{}, el("img",{src:d.img,alt:d.name,loading:"lazy"})),
+      el("p",{}, el("b",{textContent:d.name}), el("small",{textContent:d.price>0?money(d.price):"يحدد المطعم السعر"})), buy);
   }));
+  if (!list.length) $("grid").textContent = "لا توجد نتائج";
 }
+const unpriced = () => [...cart.keys()].some(d=>!d.price);
+const totalText = () => money(total()) + (unpriced() ? " + أصناف يحدد المطعم سعرها" : "");
 const total = () => [...cart].reduce((s,[d,q])=>s+d.price*q,0);
 function update(){
   const n = [...cart.values()].reduce((a,b)=>a+b,0);
   $("cartBar").hidden = !n;
-  $("cartBar").textContent = `🛍️ عرض السلة (${n}) • ${money(total())}`;
+  $("count").hidden = !n;
+  $("count").textContent = n;
+  $("cartBar").textContent = `🛍️ عرض السلة (${n}) • ${totalText()}`;
 }
 function add(d){ cart.set(d,(cart.get(d)||0)+1); update(); }
 
@@ -111,7 +142,7 @@ function send(){
   if (!/^[+\d٠-٩ ]{10,16}$/.test(tel)) return alert("اكتب رقم هاتف صحيح");
   const phone = String(menu.phone).replace(/\D/g,"").replace(/^0/,"964");
   if (!phone) return alert("رقم المطعم غير مضبوط");
-  const text = [menu.greeting, ...[...cart].map(([d,q])=>`${d.name} × ${q} = ${money(d.price*q)}`), "المجموع: "+money(total()), "الاسم: "+name, "الهاتف: "+tel, "العنوان: "+address].join("\n");
+  const text = [menu.greeting, ...[...cart].map(([d,q])=>`${d.name} × ${q}${d.price ? " = "+money(d.price*q) : ""}`), "المجموع: "+totalText(), "الاسم: "+name, "الهاتف: "+tel, "العنوان: "+address].join("\n");
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`,"_blank","noopener");
 }
 
@@ -120,7 +151,7 @@ function showCart(){
   const rows = [...cart].map(([d,q]) => el("div",{className:"row"}, el("span",{textContent:`${d.name} × ${q}`}),
     el("button",{textContent:"−",ariaLabel:"إنقاص",onclick:()=>change(d,q-1)}), el("button",{textContent:"+",ariaLabel:"زيادة",onclick:()=>change(d,q+1)})));
   open(el("h3",{textContent:"سلة المشتريات"}), ...(rows.length?rows:[el("p",{textContent:"السلة فارغة"})]),
-    el("p",{textContent:"المجموع: "+money(total())}), custName, custPhone, custAddress,
+    el("p",{textContent:"المجموع: "+totalText()}), custName, custPhone, custAddress,
     el("button",{className:"red full",textContent:"أرسل الطلب عبر واتساب",onclick:send}));
 }
 
@@ -132,13 +163,20 @@ async function owner(){
   // المنيو وتحديد الأسعار فقط
   open(el("h3",{textContent:"المنيو والأسعار"}),
     ...menu.dishes.map(d => el("div",{className:"row"}, el("span",{textContent:d.name}),
-      el("input",{type:"number",min:0,step:250,value:d.price,ariaLabel:d.name,oninput:e=>{ d.price=Math.max(0,Math.round(+e.target.value||0)); if(!d.price) cart.delete(d); update(); render(); }}))),
+      el("input",{type:"number",min:0,step:250,value:d.price,ariaLabel:d.name,oninput:e=>{ d.price=Math.max(0,Math.round(+e.target.value||0)); update(); render(); }}))),
     el("button",{className:"red full",textContent:"تنزيل menu.json للنشر",onclick:()=>{
       const url = URL.createObjectURL(new Blob([JSON.stringify(menu,null,1)],{type:"application/json"}));
       el("a",{href:url,download:"menu.json"}).click(); URL.revokeObjectURL(url);
     }}));
 }
 
+function showMenu(){
+  const items = [["all","الكل","images/logo_t.png"], ...Object.entries(menu.categories).map(([id,name])=>[id,name,menu.dishes.find(d=>d.cat===id)?.img])].filter(t=>t[2]);
+  open(el("h3",{textContent:"المنيو"}), el("div",{className:"cats"}, ...items.map(([id,name,img]) =>
+    el("button",{onclick:()=>{ cat=id; $("q").value=""; render(); $("box").close(); $("menuTitle").scrollIntoView({behavior:"smooth"}); }}, el("img",{src:img,alt:""}), name))));
+}
+$("menuBtn").onclick = () => menu && showMenu();
+$("q").oninput = () => menu && render();
 $("cartBar").onclick = $("cartBtn").onclick = () => menu && showCart();
 $("ownerBtn").onclick = () => menu && owner();
 $("homeBtn").onclick = () => scrollTo({top:0,behavior:"smooth"});
