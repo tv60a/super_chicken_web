@@ -1,0 +1,346 @@
+{
+ "phone": "",
+ "greeting": "طلب جديد من موقع Super Chicken",
+ "categories": {
+  "chicken": "الدجاج والكنتاكي",
+  "sandwich": "السندويشات",
+  "shawarma": "الشاورما والصاج",
+  "rice": "الريزو",
+  "pizza": "البيتزا",
+  "meals": "الوجبات",
+  "appetizers": "المقبلات",
+  "sides": "الأطباق الجانبية",
+  "drinks": "المشروبات"
+ },
+ "dishes": [
+  {
+   "name": "سفن أب",
+   "desc": "مشروب غازي",
+   "cat": "drinks",
+   "img": "images/drink_seven_up_can.jpg",
+   "price": 0
+  },
+  {
+   "name": "سفن دايت",
+   "desc": "مشروب غازي دايت",
+   "cat": "drinks",
+   "img": "images/drink_seven_diet.jpg",
+   "price": 0
+  },
+  {
+   "name": "بيبسي",
+   "desc": "مشروب غازي",
+   "cat": "drinks",
+   "img": "images/drink_pepsi_can.jpg",
+   "price": 0
+  },
+  {
+   "name": "بيبسي دايت",
+   "desc": "مشروب غازي دايت",
+   "cat": "drinks",
+   "img": "images/drink_pepsi_diet.jpg",
+   "price": 0
+  },
+  {
+   "name": "ميرندا",
+   "desc": "مشروب غازي",
+   "cat": "drinks",
+   "img": "images/drink_mirinda.jpg",
+   "price": 0
+  },
+  {
+   "name": "سبرايت",
+   "desc": "مشروب غازي",
+   "cat": "drinks",
+   "img": "images/drink_sprite.jpg",
+   "price": 0
+  },
+  {
+   "name": "كوكاكولا",
+   "desc": "مشروب غازي",
+   "cat": "drinks",
+   "img": "images/drink_cocacola.jpg",
+   "price": 0
+  },
+  {
+   "name": "لبن شنينة",
+   "desc": "مشروب غير غازي",
+   "cat": "drinks",
+   "img": "images/drink_laban.jpg",
+   "price": 0
+  },
+  {
+   "name": "لبن مدخن",
+   "desc": "مشروب غير غازي",
+   "cat": "drinks",
+   "img": "images/drink_smoked_laban.jpg",
+   "price": 0
+  },
+  {
+   "name": "عصير برتقال",
+   "desc": "عصير معلب",
+   "cat": "drinks",
+   "img": "images/drink_juice_orange.jpg",
+   "price": 0
+  },
+  {
+   "name": "عصير ليمون",
+   "desc": "عصير معلب",
+   "cat": "drinks",
+   "img": "images/drink_juice_lemon.jpg",
+   "price": 0
+  },
+  {
+   "name": "عصير أناناس",
+   "desc": "عصير معلب",
+   "cat": "drinks",
+   "img": "images/drink_juice_pineapple.jpg",
+   "price": 0
+  },
+  {
+   "name": "عصير خوخ",
+   "desc": "عصير معلب",
+   "cat": "drinks",
+   "img": "images/drink_juice_peach.jpg",
+   "price": 0
+  },
+  {
+   "name": "عصير مشمش",
+   "desc": "عصير معلب",
+   "cat": "drinks",
+   "img": "images/drink_juice_apricot.jpg",
+   "price": 0
+  },
+  {
+   "name": "فنكر بطاطا",
+   "desc": "بطاطا مقلية مقرمشة",
+   "cat": "sides",
+   "img": "images/dish_fingers.jpg",
+   "price": 0
+  },
+  {
+   "name": "كنتاكي دجاج",
+   "desc": "قطع دجاج مقرمشة",
+   "cat": "chicken",
+   "img": "images/dish_chicken_bucket.jpg",
+   "price": 0
+  },
+  {
+   "name": "فلر دجاج",
+   "desc": "قطع دجاج فيليه مقرمشة",
+   "cat": "chicken",
+   "img": "images/dish_chicken_strips.jpg",
+   "price": 0
+  },
+  {
+   "name": "زنكر",
+   "desc": "ساندويش دجاج زنكر",
+   "cat": "sandwich",
+   "img": "images/dish_zinger_sandwich.jpg",
+   "price": 0
+  },
+  {
+   "name": "سكالوب",
+   "desc": "ساندويش دجاج سكالوب",
+   "cat": "sandwich",
+   "img": "images/dish_crispy_burger_new.jpg",
+   "price": 0
+  },
+  {
+   "name": "كرسبي مدخن",
+   "desc": "دجاج كرسبي بنكهة مدخنة",
+   "cat": "chicken",
+   "img": "images/dish_rizzo_smoked.jpg",
+   "price": 0
+  },
+  {
+   "name": "تويستر",
+   "desc": "راب دجاج كرسبي",
+   "cat": "sandwich",
+   "img": "images/dish_crispy_wrap.jpg",
+   "price": 0
+  },
+  {
+   "name": "تويستر مدخن",
+   "desc": "راب دجاج بنكهة مدخنة",
+   "cat": "sandwich",
+   "img": "images/dish_crispy_wrap.jpg",
+   "price": 0
+  },
+  {
+   "name": "كلاسك كرسبي",
+   "desc": "ساندويش دجاج كرسبي كلاسيك",
+   "cat": "sandwich",
+   "img": "images/dish_crispy_burger_new.jpg",
+   "price": 0
+  },
+  {
+   "name": "سوبريم",
+   "desc": "ساندويش دجاج سوبريم",
+   "cat": "sandwich",
+   "img": "images/dish_chicken_burger.jpg",
+   "price": 0
+  },
+  {
+   "name": "سموك جكن",
+   "desc": "دجاج بنكهة مدخنة",
+   "cat": "chicken",
+   "img": "images/dish_rizzo_smoked.jpg",
+   "price": 0
+  },
+  {
+   "name": "سبايسي جكن",
+   "desc": "دجاج حار",
+   "cat": "chicken",
+   "img": "images/dish_hot_wings.jpg",
+   "price": 0
+  },
+  {
+   "name": "جكن مشروم",
+   "desc": "دجاج مع صلصة الفطر",
+   "cat": "chicken",
+   "img": "images/dish_chicken_mushroom.jpg",
+   "price": 0
+  },
+  {
+   "name": "جكن تشاينيز",
+   "desc": "دجاج على الطريقة الصينية",
+   "cat": "chicken",
+   "img": "images/dish_rizzo_herbs.jpg",
+   "price": 0
+  },
+  {
+   "name": "ريزو سبايسي",
+   "desc": "رز بالدجاج والصوص الحار",
+   "cat": "rice",
+   "img": "images/dish_rizzo_spicy.jpg",
+   "price": 0
+  },
+  {
+   "name": "ريزو مدخن",
+   "desc": "رز بالدجاج المدخن",
+   "cat": "rice",
+   "img": "images/dish_rizzo_smoked.jpg",
+   "price": 0
+  },
+  {
+   "name": "ريزو أعشاب",
+   "desc": "رز بالدجاج والأعشاب",
+   "cat": "rice",
+   "img": "images/dish_rizzo_herbs.jpg",
+   "price": 0
+  },
+  {
+   "name": "ريزو سوبر جكن",
+   "desc": "وجبة ريزو سوبر جكن",
+   "cat": "rice",
+   "img": "images/dish_rizzo_super.jpg",
+   "price": 0
+  },
+  {
+   "name": "ريزو عائلي",
+   "desc": "صحن ريزو عائلي",
+   "cat": "rice",
+   "img": "images/dish_rizzo_family.jpg",
+   "price": 0
+  },
+  {
+   "name": "بيتزا خضار",
+   "desc": "بيتزا بالخضار والجبن",
+   "cat": "pizza",
+   "img": "images/dish_pizza_vegetable.jpg",
+   "price": 0
+  },
+  {
+   "name": "بيتزا بيبروني",
+   "desc": "بيتزا بالبيبروني والجبن",
+   "cat": "pizza",
+   "img": "images/dish_pizza_pepperoni.jpg",
+   "price": 0
+  },
+  {
+   "name": "الصاج الإيطالي دجاج",
+   "desc": "صاج إيطالي بالدجاج",
+   "cat": "shawarma",
+   "img": "images/dish_italian_saj_chicken.jpg",
+   "price": 0
+  },
+  {
+   "name": "الصاج الإيطالي لحم",
+   "desc": "صاج إيطالي باللحم",
+   "cat": "shawarma",
+   "img": "images/dish_italian_saj_beef.jpg",
+   "price": 0
+  },
+  {
+   "name": "شاورما ساندويش دجاج",
+   "desc": "ساندويش شاورما دجاج",
+   "cat": "shawarma",
+   "img": "images/dish_shawarma.jpg",
+   "price": 0
+  },
+  {
+   "name": "شاورما ساندويش لحم",
+   "desc": "ساندويش شاورما لحم",
+   "cat": "shawarma",
+   "img": "images/dish_italian_saj_beef.jpg",
+   "price": 0
+  },
+  {
+   "name": "وجبة أطفال دجاج",
+   "desc": "وجبة صغيرة للأطفال",
+   "cat": "meals",
+   "img": "images/dish_chicken_strips.jpg",
+   "price": 0
+  },
+  {
+   "name": "وجبة أطفال زنكر",
+   "desc": "وجبة أطفال بساندويش زنكر",
+   "cat": "meals",
+   "img": "images/dish_zinger_sandwich.jpg",
+   "price": 0
+  },
+  {
+   "name": "وجبة دجاج للكبار",
+   "desc": "وجبة دجاج مقرمش",
+   "cat": "meals",
+   "img": "images/dish_chicken_bucket.jpg",
+   "price": 0
+  },
+  {
+   "name": "وجبة سوبر جكن للكبار",
+   "desc": "وجبة دجاج متنوعة",
+   "cat": "meals",
+   "img": "images/dish_fried_chicken.jpg",
+   "price": 0
+  },
+  {
+   "name": "حلقات البصل",
+   "desc": "مقبلات مقرمشة",
+   "cat": "appetizers",
+   "img": "images/dish_onion_rings.jpg",
+   "price": 0
+  },
+  {
+   "name": "كول سلو",
+   "desc": "سلطة كول سلو",
+   "cat": "appetizers",
+   "img": "images/dish_coleslaw.jpg",
+   "price": 0
+  },
+  {
+   "name": "أجنحة حارة",
+   "desc": "أجنحة دجاج سبايسي",
+   "cat": "appetizers",
+   "img": "images/dish_hot_wings.jpg",
+   "price": 0
+  },
+  {
+   "name": "ماء",
+   "desc": "مياه معدنية",
+   "cat": "drinks",
+   "img": "images/dish_water.jpg",
+   "price": 0
+  }
+ ]
+}
