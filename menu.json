@@ -1,5 +1,5 @@
 {
- "phone": "",
+ "phone": "07770196800",
  "greeting": "طلب جديد من موقع Super Chicken",
  "categories": {
   "chicken": "الدجاج والكنتاكي",
@@ -28,14 +28,14 @@
    "price": 0
   },
   {
-   "name": "بيبسي",
+   "name": "بيبسي بغداد",
    "desc": "مشروب غازي",
    "cat": "drinks",
    "img": "images/drink_pepsi_can.jpg",
    "price": 0
   },
   {
-   "name": "بيبسي دايت",
+   "name": "بيبسي بغداد دايت",
    "desc": "مشروب غازي دايت",
    "cat": "drinks",
    "img": "images/drink_pepsi_diet.jpg",
@@ -60,6 +60,13 @@
    "desc": "مشروب غازي",
    "cat": "drinks",
    "img": "images/drink_cocacola.jpg",
+   "price": 0
+  },
+  {
+   "name": "كوكاكولا دايت",
+   "desc": "مشروب غازي دايت",
+   "cat": "drinks",
+   "img": "images/drink_cocacola_diet.jpg",
    "price": 0
   },
   {

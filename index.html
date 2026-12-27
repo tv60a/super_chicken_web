@@ -5,120 +5,144 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Super Chicken | سوبر جكن</title>
 <style>
-:root{--bg:#121317;--card:#1c1d22;--red:#d32f32;--muted:#a2a4ad}
+:root{--bg:#121317;--card:#1c1d22;--red:#d32f32;--muted:#a2a4ad;--line:#2c2e36}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:#fff;font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}
-button,input,textarea{font:inherit;color:inherit;border-radius:14px;border:1px solid #333640;background:var(--card);padding:10px 14px}
+body{background:var(--bg);color:#fff;font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;max-width:620px;margin:auto;padding:16px 16px 150px}
+button,input{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:10px 14px}
 button{cursor:pointer;font-weight:700}
-button:focus-visible,input:focus-visible{outline:3px solid #ffc43d}
 .red{background:var(--red);border:0}
 [hidden]{display:none!important}
-#welcome{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;overflow:hidden;background:var(--red);transition:clip-path .7s ease;clip-path:circle(150% at 50% 50%)}
-#welcome::before{content:"";position:absolute;width:250vmax;height:250vmax;top:50%;left:50%;translate:-50% -50%;background:repeating-conic-gradient(#ffffff1c 0 10deg,#0000 0 20deg);animation:spin 60s linear infinite}
-#welcome>*{position:relative;animation:pop .8s both}
-#welcome img{width:min(70vw,320px)}
-#welcome h1{animation-delay:.25s;font-size:2rem}
-#welcome button{animation-delay:.5s;background:var(--bg);padding:14px 48px}
-#welcome.out{clip-path:circle(0 at 50% 50%);pointer-events:none}
-@keyframes spin{to{rotate:1turn}}
-@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.85)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-header,main{max-width:1100px;margin:auto;padding:16px}
-header{display:flex;align-items:center;gap:12px}
-header img{width:56px}
-header b{flex:1;font-size:1.3rem}
-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
-nav button{white-space:nowrap}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding-bottom:30px}
-article{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-article img{width:100%;aspect-ratio:1;object-fit:cover}
-article div{padding:12px;display:grid;gap:6px;flex:1;align-content:end}
+header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+header img{width:72px}
+header div{flex:1;line-height:1.4}
+header b{display:block;font-size:1.6rem}
 small{color:var(--muted)}
-dialog{background:var(--bg);color:#fff;border:1px solid #333640;border-radius:20px;width:min(94vw,520px);padding:18px}
+.hero{display:flex;align-items:center;border-radius:28px;padding:20px;background:var(--red) repeating-conic-gradient(at 50% 35%,#ffffff1c 0 10deg,#0000 0 20deg)}
+.hero div{flex:1;font-size:1.6rem;font-weight:900}
+.hero button{display:block;background:#fff;color:#000;border-radius:30px;font-size:1rem;margin-top:10px}
+.hero img{width:45%}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.info p{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;line-height:1.5}
+.info small{display:block}
+h2{border-inline-start:4px solid var(--red);padding-inline-start:10px;margin:22px 0 12px}
+#tabs{display:flex;gap:12px;overflow-x:auto}
+#tabs button{flex:0 0 84px;padding:0;border:0;background:none;font-size:.75rem;font-weight:500}
+#tabs img{width:84px;height:84px;object-fit:cover;border-radius:22px;border:2px solid #0000;display:block}
+#tabs .on img{border-color:var(--red)}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+figure{position:relative}
+figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+figure button{position:absolute;bottom:10px;inset-inline-end:10px;width:48px;height:48px;border-radius:50%;font-size:1.5rem;padding:0}
+article p{padding:10px 12px}
+article small{display:block}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:8px}
+footer nav{display:flex;max-width:620px;margin:auto}
+footer nav button{flex:1;border:0;background:none}
+#cartBar{display:block;width:100%;max-width:600px;margin:0 auto 6px}
+dialog{background:var(--bg);color:#fff;border:1px solid var(--line);border-radius:22px;width:min(94vw,520px);padding:18px}
 dialog::backdrop{background:#000a}
 .row{display:flex;gap:8px;align-items:center;margin:8px 0}
 .row span{flex:1}
 .row input{width:110px}
 .full{width:100%;margin-top:8px}
-footer{text-align:center;padding:20px}
+#welcome{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--red) repeating-conic-gradient(#ffffff1c 0 10deg,#0000 0 20deg);transition:clip-path .7s;clip-path:circle(150%)}
+#welcome>*{animation:pop .8s both}
+#welcome img{width:min(70vw,320px)}
+#welcome button{background:var(--bg);padding:14px 48px;animation-delay:.4s}
+#welcome.out{clip-path:circle(0);pointer-events:none}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.85)}}
 </style>
 </head>
 <body>
-<section id="welcome">
-  <img src="images/logo_t.png" alt="شعار سوبر جكن">
-  <h1>أهلاً بك في سوبر جكن</h1>
-  <button id="start">ابدأ الآن</button>
-</section>
-<header><img src="images/logo_t.png" alt=""><b>سوبر جكن</b><button id="cartBtn" class="red">السلة (0)</button></header>
-<main><nav id="tabs"></nav><div id="grid"></div></main>
-<footer><button id="ownerBtn">دخول صاحب المطعم</button></footer>
+<section id="welcome"><img src="images/logo_t.png" alt="شعار سوبر جكن"><h1>أهلاً بك في سوبر جكن</h1><button id="start">ابدأ الآن</button></section>
+<header><img src="images/logo_t.png" alt=""><div><small>مرحباً بك في</small><b>سوبر جكن</b><small>طعم لا يقاوم... لذيذ ومزاج!</small></div></header>
+<section class="hero"><div>سوبر جكن<br>خبراء الطعم<button id="browse">تصفح القائمة ←</button></div><img src="images/logo_t.png" alt=""></section>
+<section class="info"><p>🏪 فرعنا الأقرب<small>سوبر جكن البنوك</small></p><p>🛵 توصيل سريع<small>إلى باب منزلك</small></p></section>
+<h2 id="menuTitle">تصفح الأقسام</h2><div id="tabs"></div>
+<h2 id="title">القائمة</h2><div id="grid"></div>
+<footer><button id="cartBar" class="red" hidden></button><nav><button id="homeBtn">🏠 الرئيسية</button><button id="cartBtn">🛍️ السلة</button><button id="ownerBtn">👤 صاحب المطعم</button></nav></footer>
 <dialog id="box"></dialog>
 <script>
-// بصمة رمز المالك (SHA-256). تُضبط بالأمر المرفق في المحادثة.
+// بصمة رمز المالك (SHA-256)
 const OWNER_HASH = "cf1aa821ddabafa6a16212eba3805fbcff92c6fc981d43967e1fca8657f8571c";
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+const money = n => n.toLocaleString("en-US") + " د.ع";
 let menu, cat = "all";
 const cart = new Map();
 
-const welcome = $("welcome");
-if (store.get("seen")) welcome.hidden = true;
-$("start").onclick = () => { store.set("seen","1"); welcome.classList.add("out"); setTimeout(() => welcome.hidden = true, 700); };
-
-const money = n => n.toLocaleString("en-US") + " د.ع";
+let seen = false;
+try { seen = localStorage.getItem("seen"); } catch {}
+if (seen) $("welcome").hidden = true;
+$("start").onclick = () => { try { localStorage.setItem("seen","1"); } catch {} $("welcome").classList.add("out"); setTimeout(() => $("welcome").hidden = true, 700); };
 
 function render(){
-  const tabs = [["all","الكل"], ...Object.entries(menu.categories)];
-  $("tabs").replaceChildren(...tabs.map(([id,name]) => el("button",{textContent:name, className:id===cat?"red":"", onclick:()=>{cat=id;render();}})));
-  $("grid").replaceChildren(...menu.dishes.filter(d => cat==="all" || d.cat===cat).map(d =>
-    el("article",{}, el("img",{src:d.img,alt:d.name,loading:"lazy"}),
-      el("div",{}, el("b",{textContent:d.name}), el("small",{textContent:d.desc}),
-        d.price>0 ? el("button",{className:"red",textContent:money(d.price)+" +",onclick:()=>{cart.set(d,(cart.get(d)||0)+1);count();}})
-                  : el("small",{textContent:"السعر قريباً"})))));
+  const tabs = [["all","الكل","images/logo_t.png"], ...Object.entries(menu.categories).map(([id,name]) => [id,name,menu.dishes.find(d=>d.cat===id)?.img])].filter(t=>t[2]);
+  $("tabs").replaceChildren(...tabs.map(([id,name,img]) => el("button",{className:id===cat?"on":"",onclick:()=>{cat=id;render();}}, el("img",{src:img,alt:""}), name)));
+  $("title").textContent = tabs.find(t=>t[0]===cat)?.[1] === "الكل" ? "القائمة" : menu.categories[cat];
+  const list = menu.dishes.filter(d => cat==="all" || d.cat===cat).sort((a,b)=>(b.price>0)-(a.price>0));
+  $("grid").replaceChildren(...list.map(d => {
+    const pic = el("figure",{}, el("img",{src:d.img,alt:d.name,loading:"lazy"}));
+    if (d.price>0) pic.append(el("button",{className:"red",textContent:"+",ariaLabel:"أضف "+d.name,onclick:()=>add(d)}));
+    return el("article",{}, pic, el("p",{}, el("b",{textContent:d.name}), el("small",{textContent:d.price>0?money(d.price):"السعر قريباً"})));
+  }));
 }
-const count = () => $("cartBtn").textContent = `السلة (${[...cart.values()].reduce((a,b)=>a+b,0)})`;
+const total = () => [...cart].reduce((s,[d,q])=>s+d.price*q,0);
+function update(){
+  const n = [...cart.values()].reduce((a,b)=>a+b,0);
+  $("cartBar").hidden = !n;
+  $("cartBar").textContent = `🛍️ عرض السلة (${n}) • ${money(total())}`;
+}
+function add(d){ cart.set(d,(cart.get(d)||0)+1); update(); }
 
 function open(...kids){
   $("box").replaceChildren(...kids, el("button",{className:"full",textContent:"إغلاق",onclick:()=>$("box").close()}));
   if (!$("box").open) $("box").showModal();
 }
 
-function showCart(){
-  let total = 0;
-  const rows = [...cart].map(([d,q]) => { total += d.price*q;
-    return el("div",{className:"row"}, el("span",{textContent:`${d.name} × ${q}`}),
-      el("button",{textContent:"−",ariaLabel:"إنقاص",onclick:()=>{ q>1?cart.set(d,q-1):cart.delete(d); count(); showCart(); }})); });
-  const name = el("input",{className:"full",placeholder:"الاسم"}), address = el("input",{className:"full",placeholder:"العنوان"});
-  const send = el("button",{className:"red full",textContent:"أرسل الطلب عبر واتساب",onclick:()=>{
-    if (!cart.size || !name.value.trim() || !address.value.trim()) return alert("أضف وجبة واكتب الاسم والعنوان");
-    const phone = menu.phone.replace(/\D/g,"").replace(/^0/,"964");
-    if (!phone) return alert("رقم المطعم غير مضبوط");
-    const text = [menu.greeting, ...[...cart].map(([d,q])=>`${d.name} × ${q} = ${money(d.price*q)}`), "المجموع: "+money(total), "الاسم: "+name.value.trim(), "العنوان: "+address.value.trim()].join("\n");
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`,"_blank","noopener");
-  }});
-  open(el("h3",{textContent:"سلة المشتريات"}), ...rows, el("p",{textContent:"المجموع: "+money(total)}), name, address, send);
+// حقول الزبون تبقى محفوظة عند تعديل الكميات
+const input = (placeholder, type="text") => el("input",{className:"full",placeholder,type,ariaLabel:placeholder});
+const custName = input("اسم الزبون"), custPhone = input("رقم الهاتف","tel"), custAddress = input("العنوان");
+
+function send(){
+  const name = custName.value.trim(), tel = custPhone.value.trim(), address = custAddress.value.trim();
+  if (!cart.size || !name || !address) return alert("أضف وجبة واكتب الاسم والعنوان");
+  if (!/^[+\d٠-٩ ]{10,16}$/.test(tel)) return alert("اكتب رقم هاتف صحيح");
+  const phone = String(menu.phone).replace(/\D/g,"").replace(/^0/,"964");
+  if (!phone) return alert("رقم المطعم غير مضبوط");
+  const text = [menu.greeting, ...[...cart].map(([d,q])=>`${d.name} × ${q} = ${money(d.price*q)}`), "المجموع: "+money(total()), "الاسم: "+name, "الهاتف: "+tel, "العنوان: "+address].join("\n");
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`,"_blank","noopener");
 }
 
-async function ownerLogin(){
+function showCart(){
+  const change = (d,q) => { q>0 ? cart.set(d,q) : cart.delete(d); update(); showCart(); };
+  const rows = [...cart].map(([d,q]) => el("div",{className:"row"}, el("span",{textContent:`${d.name} × ${q}`}),
+    el("button",{textContent:"−",ariaLabel:"إنقاص",onclick:()=>change(d,q-1)}), el("button",{textContent:"+",ariaLabel:"زيادة",onclick:()=>change(d,q+1)})));
+  open(el("h3",{textContent:"سلة المشتريات"}), ...(rows.length?rows:[el("p",{textContent:"السلة فارغة"})]),
+    el("p",{textContent:"المجموع: "+money(total())}), custName, custPhone, custAddress,
+    el("button",{className:"red full",textContent:"أرسل الطلب عبر واتساب",onclick:send}));
+}
+
+async function owner(){
   const code = prompt("رمز صاحب المطعم");
   if (code === null) return;
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
-  const hash = [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,"0")).join("");
-  if (hash !== OWNER_HASH) return alert("الرمز غير صحيح");
-  const field = (label, key, obj, type="text") => el("div",{className:"row"}, el("span",{textContent:label}),
-    el("input",{type, value:obj[key], min:0, ariaLabel:label, oninput:e=>{ obj[key] = type==="number" ? Math.max(0, Math.round(+e.target.value||0)) : e.target.value; render(); }}));
-  open(el("h3",{textContent:"لوحة المالك"}),
-    field("رقم واتساب","phone",menu), field("رسالة الطلب","greeting",menu),
-    ...menu.dishes.map(d => field(d.name,"price",d,"number")),
+  if ([...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,"0")).join("") !== OWNER_HASH) return alert("الرمز غير صحيح");
+  // المنيو وتحديد الأسعار فقط
+  open(el("h3",{textContent:"المنيو والأسعار"}),
+    ...menu.dishes.map(d => el("div",{className:"row"}, el("span",{textContent:d.name}),
+      el("input",{type:"number",min:0,step:250,value:d.price,ariaLabel:d.name,oninput:e=>{ d.price=Math.max(0,Math.round(+e.target.value||0)); if(!d.price) cart.delete(d); update(); render(); }}))),
     el("button",{className:"red full",textContent:"تنزيل menu.json للنشر",onclick:()=>{
       const url = URL.createObjectURL(new Blob([JSON.stringify(menu,null,1)],{type:"application/json"}));
       el("a",{href:url,download:"menu.json"}).click(); URL.revokeObjectURL(url);
     }}));
 }
 
-$("cartBtn").onclick = () => menu && showCart();
-$("ownerBtn").onclick = () => menu && ownerLogin();
+$("cartBar").onclick = $("cartBtn").onclick = () => menu && showCart();
+$("ownerBtn").onclick = () => menu && owner();
+$("homeBtn").onclick = () => scrollTo({top:0,behavior:"smooth"});
+$("browse").onclick = () => $("menuTitle").scrollIntoView({behavior:"smooth"});
 fetch("menu.json",{cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); })
   .then(data=>{ menu=data; render(); })
   .catch(()=> $("grid").textContent = "تعذر تحميل القائمة. حدّث الصفحة.");
