@@ -55,7 +55,7 @@ footer{text-align:center;padding:20px}
 <dialog id="box"></dialog>
 <script>
 // بصمة رمز المالك (SHA-256). تُضبط بالأمر المرفق في المحادثة.
-const OWNER_HASH = "01c02776d7290e999c60af8413927df1d389690aab8cac12503066cf62e899f6";
+const OWNER_HASH = "cf1aa821ddabafa6a16212eba3805fbcff92c6fc981d43967e1fca8657f8571c";
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
